@@ -1,27 +1,33 @@
 
 
+using System.Collections.Generic;
+
 namespace UndirLaFlota.Juego;
 
 public class Tablero
 {
+    protected List<(int x, int y)> casillasJugadas;
     public List<List<int>> TableroList { get; set; }
-    protected List<int> Barcos;
+    protected List<int> Puntos;
+    protected List<List<(int x, int y)>> Barcos;
     protected int aciertos = 0;
     protected int TotalPuntos;
     public int Dim;
-    
+    public int PuntosRestantes {  get { return TotalPuntos - aciertos; } }
 
     public Tablero()
     {
         Dim = 10;
+        casillasJugadas = new List<(int x, int y)>();
         TableroList = new List<List<int>>();
-        Barcos= new List<int>();
-        Barcos.Add(6);
-        Barcos.Add(5);
-        Barcos.Add(3);
-        Barcos.Add(3);
-        Barcos.Add(2);
-        foreach (int i in Barcos)
+        Barcos = new List<List<(int x, int y)>>();
+        Puntos= new List<int>();
+        Puntos.Add(6);
+        Puntos.Add(5);
+        Puntos.Add(3);
+        Puntos.Add(3);
+        Puntos.Add(2);
+        foreach (int i in Puntos)
         {
             TotalPuntos += i;
         }
@@ -32,7 +38,7 @@ public class Tablero
 
     public void GenerarTablero()
     {
-        foreach (int i in Barcos)
+        foreach (int i in Puntos)
         {
             GenerarBarco(i);
         }
@@ -93,10 +99,13 @@ public class Tablero
         if (entra)
         {
             pos = 0;
-            
+
+            List<(int x, int y)> puntosBarco = new List<(int x, int y)>();
+
             while (pos<tamano)
             {
                 TableroList[P_x][P_y] = 2;
+                puntosBarco.Add((P_x, P_y));
                 switch (dir)
                 {
                     case 0:
@@ -115,12 +124,17 @@ public class Tablero
                 
                 pos++;
             }
+
+            Barcos.Add(puntosBarco);
         }
     }
 
-    private void TableroLimpio()
+    public virtual void TableroLimpio()
     {
         aciertos = 0;
+        casillasJugadas = new List<(int x, int y)>();
+        TableroList = new List<List<int>>();
+        Barcos = new List<List<(int x, int y)>>();
         for (int i = 0; i < Dim; i++)
         {
             TableroList.Add(new List<int>());
@@ -131,8 +145,11 @@ public class Tablero
         }
     }
 
-    public virtual string Jugada(int x, int y)
+    public virtual string Jugada(int x, int y, out List<(int x, int y)> barcoHundido)
     {
+        barcoHundido = null;
+        casillasJugadas.Add((x, y));
+
         if (TableroList[x][y] == 0)
         {
             TableroList[x][y] = 1;
@@ -143,6 +160,7 @@ public class Tablero
         }
         else if (TableroList[x][y] == 2)
         {
+            barcoHundido = ComprobarBarco(x, y);
             aciertos ++;
             TableroList[x][y] = 3;
             if ( aciertos >= TotalPuntos )
@@ -151,6 +169,24 @@ public class Tablero
             }
             return "Tocado";
         }
+        return null;
+    }
+
+    private List<(int x, int y)> ComprobarBarco(int x, int y)
+    {
+        foreach(var listaPuntos in Barcos)
+        {
+            if (listaPuntos.Contains((x, y)))
+            {
+                foreach (var punto in listaPuntos)
+                {
+                    if (!casillasJugadas.Contains(punto))
+                        return null;
+                } 
+                return listaPuntos;
+            }
+        }
+
         return null;
     }
 }

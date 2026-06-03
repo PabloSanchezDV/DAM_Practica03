@@ -5,7 +5,6 @@ namespace UndirLaFlota.Juego
 {
     public class TableroIA : Tablero
     {
-        private List<(int x, int y)> casillasJugadas;
         private List<(int x, int y)> impactosActivos;
         private List<(int x, int y)> posibilidades;
 
@@ -13,9 +12,16 @@ namespace UndirLaFlota.Juego
 
         public TableroIA() : base() 
         {
-            casillasJugadas = new List<(int x, int y)>();
             impactosActivos = new List<(int x, int y)>();
             posibilidades = new List<(int x, int y)>();
+        }
+
+        public override void TableroLimpio()
+        {
+            impactosActivos = new List<(int x, int y)>();
+            posibilidades = new List<(int x, int y)>();
+
+            base.TableroLimpio();
         }
 
         public (int x, int y) SeleccionarCasilla()
@@ -25,13 +31,11 @@ namespace UndirLaFlota.Juego
             {
                 if (impactosActivos.Count > 1)
                     posicion = SeleccionarCasillaPosible();
-                else if (impactosActivos.Count == 1)
+                else if (impactosActivos.Count == 1 && AdyacenteDisponible(impactosActivos[0]))
                     posicion = SeleccionarCasillaAdyacente();
                 else
                     posicion = SeleccionarCasillaAleatoria();
             } while (casillasJugadas.Contains(posicion));
-
-            casillasJugadas.Add(posicion);
 
             if (TableroList[posicion.x][posicion.y] == 2)
             {
@@ -91,6 +95,29 @@ namespace UndirLaFlota.Juego
             var casilla = posibilidades[0];
             posibilidades.RemoveAt(0);
             return casilla;
+        }
+
+        private bool AdyacenteDisponible((int x, int y) casilla)
+        {
+            (int x, int y) arriba = (casilla.x, casilla.y - 1);
+            (int x, int y) abajo = (casilla.x, casilla.y + 1);
+            (int x, int y) izquierda = (casilla.x - 1, casilla.y);
+            (int x, int y) derecha = (casilla.x + 1, casilla.y);
+
+            if (!FueraDelArea(arriba) && !casillasJugadas.Contains(arriba))
+                return true;
+
+            if (!FueraDelArea(abajo) && !casillasJugadas.Contains(abajo))
+                return true;
+
+            if (!FueraDelArea(izquierda) && !casillasJugadas.Contains(izquierda))
+                return true;
+
+            if (!FueraDelArea(derecha) && !casillasJugadas.Contains(derecha))
+                return true;
+
+            return false;
+
         }
 
         private void CalcularPosibilidades()

@@ -4,160 +4,201 @@
              x:Class="UndirLaFlota.MainPage">
 
     <ScrollView>
-        <VerticalStackLayout
+        <FlexLayout
+            x:Name="FlexLayout"
             Padding="30,0"
-            Spacing="25">
-            <Label
-                Text="Tu flota"
-                FontSize="Medium"
-                HorizontalTextAlignment="Center"/>
-            <Grid
-                x:Name="JugadorTableroGrid">
-                <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Label Grid.Row="1" Grid.Column="0"
-                    Text="A" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="2" Grid.Column="0"
-                    Text="B" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="3" Grid.Column="0"
-                    Text="C" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="4" Grid.Column="0"
-                    Text="D" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="5" Grid.Column="0"
-                    Text="E" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="6" Grid.Column="0"
-                    Text="F" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="7" Grid.Column="0"
-                    Text="G" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="8" Grid.Column="0"
-                    Text="H" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="9" Grid.Column="0"
-                    Text="I" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="10" Grid.Column="0"
-                    Text="J" HorizontalTextAlignment="Center"/>
+            Direction="Row"
+            Wrap="Wrap"
+            JustifyContent="SpaceAround">
+            <VerticalStackLayout>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Label
+                        Text="Tu flota"
+                        FontSize="Medium"
+                        HorizontalTextAlignment="Start"
+                        Grid.Row="0"
+                        Grid.Column="0"/>  
+                    <Label
+                        x:Name="FlotaJugador"
+                        Text="Puntos restantes: 0"
+                        FontSize="Medium"
+                        HorizontalTextAlignment="End"
+                        Grid.Row="0"
+                        Grid.Column="1"/>  
+                </Grid>
+                <Grid
+                    x:Name="JugadorTableroGrid">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Row="1" Grid.Column="0"
+                        Text="A" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="2" Grid.Column="0"
+                        Text="B" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="3" Grid.Column="0"
+                        Text="C" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="4" Grid.Column="0"
+                        Text="D" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="5" Grid.Column="0"
+                        Text="E" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="6" Grid.Column="0"
+                        Text="F" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="7" Grid.Column="0"
+                        Text="G" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="8" Grid.Column="0"
+                        Text="H" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="9" Grid.Column="0"
+                        Text="I" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="10" Grid.Column="0"
+                        Text="J" HorizontalTextAlignment="Center"/>
 
-                <Label Grid.Column="1" Grid.Row="0"
-                    Text="1" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="2" Grid.Row="0"
-                    Text="2" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="3" Grid.Row="0"
-                    Text="3" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="4" Grid.Row="0"
-                    Text="4" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="5" Grid.Row="0"
-                    Text="5" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="6" Grid.Row="0"
-                    Text="6" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="7" Grid.Row="0"
-                    Text="7" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="8" Grid.Row="0"
-                    Text="8" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="9" Grid.Row="0"
-                    Text="9" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="10" Grid.Row="0"
+                    <Label Grid.Column="1" Grid.Row="0"
+                        Text="1" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="2" Grid.Row="0"
+                        Text="2" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="3" Grid.Row="0"
+                        Text="3" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="4" Grid.Row="0"
+                        Text="4" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="5" Grid.Row="0"
+                        Text="5" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="6" Grid.Row="0"
+                        Text="6" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="7" Grid.Row="0"
+                        Text="7" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="8" Grid.Row="0"
+                        Text="8" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="9" Grid.Row="0"
+                        Text="9" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="10" Grid.Row="0"
+                        Text="10" HorizontalTextAlignment="Center"/>
+                </Grid>
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Label
+                        Text="Flota del enemigo"
+                        FontSize="Medium"
+                        HorizontalTextAlignment="Start"
+                        Grid.Row="0"
+                        Grid.Column="0"/>
+                    <Label
+                        x:Name="FlotaIA"
+                        Text="Puntos restantes: 0"
+                        FontSize="Medium"
+                        HorizontalTextAlignment="End"
+                        Grid.Row="0"
+                        Grid.Column="1"/>
+                </Grid>
+                <Grid
+                    x:Name="IATableroGrid">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Row="1" Grid.Column="0"
+                        Text="A" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="2" Grid.Column="0"
+                        Text="B" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="3" Grid.Column="0"
+                        Text="C" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="4" Grid.Column="0"
+                        Text="D" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="5" Grid.Column="0"
+                        Text="E" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="6" Grid.Column="0"
+                        Text="F" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="7" Grid.Column="0"
+                        Text="G" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="8" Grid.Column="0"
+                        Text="H" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="9" Grid.Column="0"
+                        Text="I" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Row="10" Grid.Column="0"
+                        Text="J" HorizontalTextAlignment="Center"/>
+
+
+                    <Label Grid.Column="1" Grid.Row="0"
+                        Text="1" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="2" Grid.Row="0"
+                        Text="2" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="3" Grid.Row="0"
+                        Text="3" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="4" Grid.Row="0"
+                        Text="4" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="5" Grid.Row="0"
+                        Text="5" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="6" Grid.Row="0"
+                        Text="6" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="7" Grid.Row="0"
+                        Text="7" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="8" Grid.Row="0"
+                        Text="8" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="9" Grid.Row="0"
+                        Text="9" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="10" Grid.Row="0"
                     Text="10" HorizontalTextAlignment="Center"/>
-            </Grid>
-            <Label
-                Text="Flota del oponente"
-                FontSize="Medium"
-                HorizontalTextAlignment="Center"/>
-            <Grid
-                x:Name="IATableroGrid">
-                <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Label Grid.Row="1" Grid.Column="0"
-                    Text="A" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="2" Grid.Column="0"
-                    Text="B" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="3" Grid.Column="0"
-                    Text="C" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="4" Grid.Column="0"
-                    Text="D" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="5" Grid.Column="0"
-                    Text="E" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="6" Grid.Column="0"
-                    Text="F" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="7" Grid.Column="0"
-                    Text="G" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="8" Grid.Column="0"
-                    Text="H" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="9" Grid.Column="0"
-                    Text="I" HorizontalTextAlignment="Center"/>
-                <Label Grid.Row="10" Grid.Column="0"
-                    Text="J" HorizontalTextAlignment="Center"/>
-
-
-                <Label Grid.Column="1" Grid.Row="0"
-                    Text="1" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="2" Grid.Row="0"
-                    Text="2" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="3" Grid.Row="0"
-                    Text="3" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="4" Grid.Row="0"
-                    Text="4" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="5" Grid.Row="0"
-                    Text="5" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="6" Grid.Row="0"
-                    Text="6" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="7" Grid.Row="0"
-                    Text="7" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="8" Grid.Row="0"
-                    Text="8" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="9" Grid.Row="0"
-                    Text="9" HorizontalTextAlignment="Center"/>
-                <Label Grid.Column="10" Grid.Row="0"
-                Text="10" HorizontalTextAlignment="Center"/>
-            </Grid>
-        </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </FlexLayout>
     </ScrollView>
-
-
 </ContentPage>
