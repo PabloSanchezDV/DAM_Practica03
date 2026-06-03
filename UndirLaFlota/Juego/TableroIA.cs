@@ -3,11 +3,24 @@ using System;
 
 namespace UndirLaFlota.Juego
 {
+    /// <summary>
+    /// Clase que gestiona de forma autónoma el tablero.
+    /// </summary>
     public class TableroIA : Tablero
     {
+        /// <summary>
+        /// Lista de puntos de impacto detectados no hundidos.
+        /// </summary>
         private List<(int x, int y)> impactosActivos;
+
+        /// <summary>
+        /// Posibles posiciones de barco.
+        /// </summary>
         private List<(int x, int y)> posibilidades;
 
+        /// <summary>
+        /// Orientación del barco detectado.
+        /// </summary>
         private Orientacion orientacion;
 
         public TableroIA() : base() 
@@ -16,6 +29,9 @@ namespace UndirLaFlota.Juego
             posibilidades = new List<(int x, int y)>();
         }
 
+        /// <summary>
+        /// Reinicia el tablero y las listas.
+        /// </summary>
         public override void TableroLimpio()
         {
             impactosActivos = new List<(int x, int y)>();
@@ -24,6 +40,16 @@ namespace UndirLaFlota.Juego
             base.TableroLimpio();
         }
 
+        /// <summary>
+        /// Selecciona una casilla no jugada de forma autónoma en función de la información que tiene en ese momento.
+        /// </summary>
+        /// <returns>Posición de la casilla seleccionada.</returns>
+        /// <remarks>
+        /// El sistema tiene tres opciones disponibles:
+        ///     - Escoge una casilla aleatoria cuando no tiene información.
+        ///     - Escoge una casilla adyacente cuando solo tiene un único impacto activo.
+        ///     - Escoge una casilla de la lista de posibilidades cuando sabe la posición de los impactos y la orientación del barco.
+        /// </remarks>
         public (int x, int y) SeleccionarCasilla()
         {
             (int x, int y) posicion;
@@ -48,6 +74,10 @@ namespace UndirLaFlota.Juego
             return posicion;
         }
 
+        /// <summary>
+        /// Selecciona una casilla aleatoria no jugada dentro del tablero.
+        /// </summary>
+        /// <returns>Posición de la casilla seleccionada.</returns>
         private (int x, int y) SeleccionarCasillaAleatoria()
         {
             Random rnd = new Random();
@@ -62,6 +92,10 @@ namespace UndirLaFlota.Juego
             return (x, y);
         }
 
+        /// <summary>
+        /// Selecciona una casilla adyacente al único impacto registrado.
+        /// </summary>
+        /// <returns>Posición de la casilla seleccionada.</returns>
         private (int x, int y) SeleccionarCasillaAdyacente()
         {
             (int x, int y) casilla = impactosActivos[0];
@@ -90,6 +124,10 @@ namespace UndirLaFlota.Juego
                 return casilla;        
         }
 
+        /// <summary>
+        /// Selecciona una casilla de la lista de casillas posibles y actualiza el registro.
+        /// </summary>
+        /// <returns>Posición de la casilla seleccionada.</returns>
         private (int x, int y) SeleccionarCasillaPosible()
         {
             var casilla = posibilidades[0];
@@ -97,6 +135,11 @@ namespace UndirLaFlota.Juego
             return casilla;
         }
 
+        /// <summary>
+        /// Comprueba si hay alguna casilla adyacente disponible.
+        /// </summary>
+        /// <param name="casilla">Casilla sobre la que se comprueba la disponibilidad de casillas adyacentes.</param>
+        /// <returns>Verdadero si hay al menos una casilla adyacente disponible.</returns>
         private bool AdyacenteDisponible((int x, int y) casilla)
         {
             (int x, int y) arriba = (casilla.x, casilla.y - 1);
@@ -120,6 +163,12 @@ namespace UndirLaFlota.Juego
 
         }
 
+        /// <summary>
+        /// Calcula la posición de las casillas que pueden contener un barco en base a la información que tiene en el momento de su ejecución.
+        /// </summary>
+        /// <remarks>
+        /// Al tener dos o más puntos, se calcula la orientación del barco y obtiene los extremos. Añade a la lista siguiente a los extremos. Si están dentro del tablero y no han sido jugados los registra como posibilidad.
+        /// </remarks>
         private void CalcularPosibilidades()
         {
             if(impactosActivos.Count < 2) 
@@ -191,6 +240,12 @@ namespace UndirLaFlota.Juego
                 impactosActivos.Clear();
         }
 
+        /// <summary>
+        /// Si la posición dada está contenida en la lista de posibilidades, la elimina.
+        /// Si quedan posibilidades, da por hundido el barco.
+        /// </summary>
+        /// <param name="posicion">Posición a comprobar.</param>
+        /// <remarks>Utilizado cuando se impacta en agua.</remarks>
         private void ComprobarPosibilidades((int x, int y) posicion)
         {
             if (impactosActivos.Count < 2)
@@ -203,6 +258,11 @@ namespace UndirLaFlota.Juego
                 impactosActivos.Clear();
         }
 
+        /// <summary>
+        /// Comprueba si la casilla dada forma parte del tablero de juego.
+        /// </summary>
+        /// <param name="casilla">Casilla a comprobar.</param>
+        /// <returns>Verdadero si la casilla está fuera del área de juego.</returns>
         private bool FueraDelArea((int x, int y) casilla)
         {
             if (casilla.x < 0 || casilla.x >= Dim || casilla.y < 0 || casilla.y >= Dim)

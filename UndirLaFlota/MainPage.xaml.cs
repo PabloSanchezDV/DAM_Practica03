@@ -38,6 +38,11 @@ namespace UndirLaFlota
             InicializarTablero(iaTab, true);
         }
 
+        /// <summary>
+        /// Crea los botones de cada tablero.
+        /// </summary>
+        /// <param name="tab">Tablero sobre el que crear los botones.</param>
+        /// <param name="interactivo">Si se configura como falso, el tablero muestra los barcos y el agua.</param>
         private void InicializarTablero(Tablero tab, bool interactivo)
         {
             for (int i = 0; i < tab.Dim; i++)
@@ -91,6 +96,12 @@ namespace UndirLaFlota
             ActualizarPuntos();
         }
 
+        /// <summary>
+        /// Maneja la selección de una casilla del tablero.
+        /// </summary>
+        /// <param name="btn">Botón pulsado.</param>
+        /// <param name="row">Fila del botón.</param>
+        /// <param name="column">Columna del botón.</param>
         public void Seleccion(Button btn, int row, int column)
         {
             string str = iaTab.Jugada(row, column, out List < (int x, int y) > barcoHundido);
@@ -124,6 +135,9 @@ namespace UndirLaFlota
             }
         }
 
+        /// <summary>
+        /// Juega un turno completo de la IA. Selecciona una casilla y revela el resultado en interfaz.
+        /// </summary>
         private void TurnoIA()
         {
             (int x, int y) casillaSeleccionada = jugadorTab.SeleccionarCasilla();
@@ -152,12 +166,20 @@ namespace UndirLaFlota
             ActualizarPuntos();
         }
 
+        /// <summary>
+        /// Actualiza el número de puntos restantes de cada jugador.
+        /// </summary>
         private void ActualizarPuntos()
         {
             FlotaJugador.Text = "Puntos restantes: " + jugadorTab.PuntosRestantes;
             FlotaIA.Text = "Puntos restantes: " + iaTab.PuntosRestantes;
         }
 
+        /// <summary>
+        /// Cambia el color de los botones de un barco para mostrarlo como hundido.
+        /// </summary>
+        /// <param name="puntosBarco">Lista de posiciones de los botones que conforman el barco.</param>
+        /// <param name="tableroJugador">Debe marcarse como verdadero cuando el barco está en el tablero del jugador.</param>
         private void MarcarBarcoHundido(List<(int x, int y)> puntosBarco, bool tableroJugador)
         {
             foreach (var punto in puntosBarco) 
@@ -169,11 +191,12 @@ namespace UndirLaFlota
             }
         }
 
+        /// <summary>
+        /// Aumenta el contador de victorias del ganador y muestra los elementos de final de partida.
+        /// </summary>
+        /// <param name="victoriaJugador">Debe marcarse como verdadero cuando gana el jugador.</param>
         private void FinDePartida(bool victoriaJugador)
         {
-            botonesIA.Clear();
-            botonesJugador.Clear();
-
             if (victoriaJugador)
                 victoriasJugador++;
             else
@@ -182,6 +205,9 @@ namespace UndirLaFlota
             MostrarFin();
         }
 
+        /// <summary>
+        /// Crea y muestra los elementos de final de partida.
+        /// </summary>
         private void MostrarFin()
         {
             var button = new Button
@@ -230,9 +256,17 @@ namespace UndirLaFlota
             FlexLayout.Children.Add(finGrid);
         }
 
+        /// <summary>
+        /// Reinicia los tableros y genera una nueva partida.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void NuevaPartida(object? sender, EventArgs e)
         {
             FlexLayout.Remove(finGrid);
+
+            botonesIA.Clear();
+            botonesJugador.Clear();
 
             jugadorTab.TableroLimpio();
             iaTab.TableroLimpio();

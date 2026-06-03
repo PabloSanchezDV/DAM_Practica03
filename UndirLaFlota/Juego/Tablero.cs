@@ -6,13 +6,30 @@ namespace UndirLaFlota.Juego;
 
 public class Tablero
 {
+
+    /// <summary>
+    /// Lista de casillas que ya han sido seleccionadas.
+    /// </summary>
     protected List<(int x, int y)> casillasJugadas;
+    /// <summary>
+    /// Contiene todas las casillas del tablero.
+    /// </summary>
     public List<List<int>> TableroList { get; set; }
+    /// <summary>
+    /// Contiene el registro de puntos de impacto (barcos) añadidos al tablero.
+    /// </summary>
     protected List<int> Puntos;
+
+    /// <summary>
+    /// Contiene una lista de puntos por cada barco.
+    /// </summary>
     protected List<List<(int x, int y)>> Barcos;
     protected int aciertos = 0;
     protected int TotalPuntos;
     public int Dim;
+    /// <summary>
+    /// Puntos de impacto restantes.
+    /// </summary>
     public int PuntosRestantes {  get { return TotalPuntos - aciertos; } }
 
     public Tablero()
@@ -36,6 +53,9 @@ public class Tablero
         GenerarTablero();
     }
 
+    /// <summary>
+    /// Genera los barcos en el tablero.
+    /// </summary>
     public void GenerarTablero()
     {
         foreach (int i in Puntos)
@@ -44,6 +64,10 @@ public class Tablero
         }
     }
 
+    /// <summary>
+    /// Genera un barco de forma aleatoria.
+    /// </summary>
+    /// <param name="tamano">Tamaño del barco.</param>
     private void GenerarBarco(int tamano)
     {
         Random random = new Random();
@@ -129,6 +153,9 @@ public class Tablero
         }
     }
 
+    /// <summary>
+    /// Reinicia el tablero y las listas.
+    /// </summary>
     public virtual void TableroLimpio()
     {
         aciertos = 0;
@@ -145,6 +172,13 @@ public class Tablero
         }
     }
 
+    /// <summary>
+    /// Realiza la jugada en la posición indicada.
+    /// </summary>
+    /// <param name="x">Columna de la jugada.</param>
+    /// <param name="y">Fila de la jugada.</param>
+    /// <param name="barcoHundido">Lista de puntos que componen el barco hundido en esta jugada. Devuelve null si no se hunde ningún barco.</param>
+    /// <returns>"Agua" si no impacta. "Hundido" si impacta. "Partida finalizada" si se cumple la condición de victoria. null si la jugada es inválida.</returns>
     public virtual string Jugada(int x, int y, out List<(int x, int y)> barcoHundido)
     {
         barcoHundido = null;
@@ -172,6 +206,12 @@ public class Tablero
         return null;
     }
 
+    /// <summary>
+    /// Comprueba si el barco ubicado en la posición dada está hundido.
+    /// </summary>
+    /// <param name="x">Columna del barco.</param>
+    /// <param name="y">Fila del barco.</param>
+    /// <returns>Lista de puntos que componen el barco. null si no hay barco o no está hundido.</returns>
     private List<(int x, int y)> ComprobarBarco(int x, int y)
     {
         foreach(var listaPuntos in Barcos)
